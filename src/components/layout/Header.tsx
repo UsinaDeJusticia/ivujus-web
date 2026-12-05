@@ -257,6 +257,9 @@ export function Header({ homeHref = '/', subtitle, sections, cta, locale }: Head
             width={172}
             height={140}
             priority
+            // Se muestra a 44px de alto (~54px de ancho): sin `sizes`, Next
+            // pedía variantes de 640 y 828px para una imagen de 54px.
+            sizes="54px"
             className={[
               'logo-theme-light w-auto shrink-0',
               'transition-[height] duration-[var(--motion-base)] ease-[var(--easing-standard)] motion-reduce:transition-none',
@@ -268,7 +271,12 @@ export function Header({ homeHref = '/', subtitle, sections, cta, locale }: Head
             alt="IVUJUS"
             width={172}
             height={140}
+            // Igual que la versión clara: se descarga con prioridad aunque
+            // quede oculta según el tema. Probar la carga diferida aquí
+            // empeoró el tiempo de bloqueo del hilo principal (TBT móvil de
+            // ~50 ms a ~110 ms); ver docs/PERFORMANCE-AUDIT.md.
             priority
+            sizes="54px"
             className={[
               'logo-theme-dark w-auto shrink-0',
               'transition-[height] duration-[var(--motion-base)] ease-[var(--easing-standard)] motion-reduce:transition-none',

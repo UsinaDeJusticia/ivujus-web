@@ -75,6 +75,9 @@ export function Footer({
                 alt="IVUJUS"
                 width={270}
                 height={220}
+                // Se muestra a 96px de alto (~118px de ancho): sin `sizes`
+                // Next pedía variantes de hasta 640px.
+                sizes="120px"
                 className="h-24 w-auto"
               />
             </Link>

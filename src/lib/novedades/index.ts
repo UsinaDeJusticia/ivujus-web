@@ -42,7 +42,9 @@ export function getNovedadBySlug(slug: string, locale: string = 'es'): Novedad |
 
 /** Copia ordenada por fecha descendente (más reciente primero). */
 export function getNovedadesOrdenadas(locale: string = 'es'): Novedad[] {
-  return [...novedadesByLocale[resolveLocale(locale)]].sort((a, b) => b.fecha.localeCompare(a.fecha));
+  // toSorted (ES2023) devuelve una copia ordenada sin mutar el dataset; el
+  // navegador mínimo del browserslist de Next (Chrome 111, Safari 16.4) lo soporta.
+  return novedadesByLocale[resolveLocale(locale)].toSorted((a, b) => b.fecha.localeCompare(a.fecha));
 }
 
 /** Novedad tal como la muestran las páginas: curada (traducida) o leída de WordPress (solo español). */
