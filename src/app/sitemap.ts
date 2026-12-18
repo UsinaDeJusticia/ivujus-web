@@ -6,6 +6,7 @@ import { ciclosDataEs } from '@/lib/formacion';
 import { getNovedades } from '@/lib/novedades';
 import { herramientasDataEs } from '@/lib/observatorio';
 import { declaracionesIndex } from '@/lib/publicaciones';
+import { informesPublicadosEs, rutaInforme } from '@/lib/transparencia';
 
 // Mismas tres locales que src/lib/seo.ts (buildLocalizedMetadata) y
 // src/app/(frontend)/[locale]/layout.tsx.
@@ -32,6 +33,7 @@ const STATIC_ROUTES: RouteEntry[] = [
   { path: '', lastModified: BUILD_DATE },
   { path: '/instituto', lastModified: BUILD_DATE },
   { path: '/instituto/estatuto', lastModified: BUILD_DATE },
+  { path: '/transparencia', lastModified: BUILD_DATE },
   { path: '/instituto/consejo-directivo', lastModified: BUILD_DATE },
   { path: '/instituto/comite-cientifico', lastModified: BUILD_DATE },
   { path: '/simposios', lastModified: BUILD_DATE },
@@ -57,6 +59,11 @@ function parseIsoDate(fecha: string): Date {
 }
 
 async function buildDynamicRoutes(): Promise<RouteEntry[]> {
+  const informesRoutes = informesPublicadosEs.map((informe) => ({
+    path: rutaInforme(informe),
+    lastModified: BUILD_DATE,
+  }));
+
   const consejoDirectivoRoutes = institutoDataEs.consejoDirectivo.map((persona) => ({
     path: `/instituto/consejo-directivo/${persona.slug}`,
     lastModified: BUILD_DATE,
@@ -88,6 +95,7 @@ async function buildDynamicRoutes(): Promise<RouteEntry[]> {
   }));
 
   return [
+    ...informesRoutes,
     ...consejoDirectivoRoutes,
     ...comiteCientificoRoutes,
     ...ciclosRoutes,

@@ -4,6 +4,7 @@ import { ciclosDataEs, diplomaturaDataEs } from '@/lib/formacion';
 import { getNovedades } from '@/lib/novedades';
 import { herramientasDataEs } from '@/lib/observatorio';
 import { simposio2026Es } from '@/lib/simposio2026';
+import { informesPublicadosEs, rutaInforme } from '@/lib/transparencia';
 
 // Mapa curado GEO (Generative Engine Optimization) en `/llms.txt`, formato
 // descrito en docs/ARQUITECTURA.md §8.2. Cada línea sale de un dataset
@@ -62,6 +63,15 @@ async function buildLlmsTxt(): Promise<string> {
   for (const herramienta of herramientasDataEs) {
     const url = `${siteUrl}/es/observatorio/${herramienta.slug}`;
     lines.push(`- [${herramienta.nombre}](${url}): ${herramienta.resumen} ${herramienta.credito}`);
+  }
+  lines.push('');
+
+  lines.push('## Transparencia');
+  lines.push('');
+  for (const informe of informesPublicadosEs) {
+    const url = `${siteUrl}/es${rutaInforme(informe)}`;
+    const direccion = informe.direccion ? ` ${informe.direccion.texto}` : '';
+    lines.push(`- [${informe.titulo}](${url}): ${informe.subtitulo}. ${informe.resumen}${direccion}`);
   }
   lines.push('');
 
