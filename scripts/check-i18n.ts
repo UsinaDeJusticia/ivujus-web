@@ -19,6 +19,7 @@
 
 import { LOCALES, type Locale } from '../src/lib/i18n';
 import { bibliotecaByLocale } from '../src/lib/biblioteca';
+import { transparenciaByLocale } from '../src/lib/transparencia';
 import { contactoCopy } from '../src/lib/contacto';
 import { encuentrosByLocale } from '../src/lib/encuentros';
 import { observatorioByLocale } from '../src/lib/observatorio';
@@ -51,6 +52,10 @@ const CAMPOS_INVARIANTES = new Set([
   'fetchedAt',
   'coverImage',
   'id',
+  'anio',
+  'bytes',
+  'tipo',
+  'numero',
   'sourcePosts',
   // Enlace al sitio oficial de compra de un libro recomendado: es una URL, no
   // texto. El label que la acompaña (`compraLabel`) sí se traduce.
@@ -139,6 +144,7 @@ const REGISTRO: Registro[] = [
   { nombre: 'encuentros', porIdioma: encuentrosByLocale },
   { nombre: 'observatorio', porIdioma: observatorioByLocale },
   { nombre: 'biblioteca', porIdioma: bibliotecaByLocale },
+  { nombre: 'transparencia', porIdioma: transparenciaByLocale },
 ];
 
 const problemas: string[] = [];

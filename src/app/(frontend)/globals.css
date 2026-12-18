@@ -568,3 +568,27 @@ a:hover {
 [data-theme='dark'] .logo-theme-dark {
   display: inline-block;
 }
+
+/* Impresión: fondos blancos y sin animaciones, para que un informe se
+   imprima o guarde como PDF de forma prolija. El encabezado, el pie y los
+   controles que no aportan en papel se ocultan desde cada página con
+   print:hidden. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000;
+  }
+  /* El encabezado (con el menú del celular desplegado) y el pie no aportan
+     en papel y ocupaban la primera hoja. */
+  body > header,
+  body > footer {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
